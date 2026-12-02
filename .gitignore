@@ -1,0 +1,29 @@
+# Thư viện và file build
+node_modules/
+dist/
+release/
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/gen/android/.kotlin/
+
+# Bí mật và khóa ký
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+*.keystore
+keystore.properties
+
+# Dữ liệu chạy trên máy
+/data/*
+!/data/.gitkeep
+OpenLiva-data/
+*.log
+
+# Công cụ, hệ điều hành
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

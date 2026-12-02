@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trang Admin trong app nói chuyện với server OpenLiva chạy NGAY TRONG app qua http://127.0.0.1:<cổng>.
+     Chỉ cho phép HTTP thường tới máy này; mọi kết nối ra ngoài (Gemini, OpenAI, Soniox…) vẫn bắt buộc HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

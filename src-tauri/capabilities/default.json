@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Cửa sổ phụ đề nổi chỉ tải trang của server cục bộ; không cần quyền gọi lệnh Tauri.",
+  "windows": ["overlay"],
+  "permissions": []
+}

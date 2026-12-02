@@ -1,0 +1,1926 @@
+{
+ "presets": {
+  "conference-lower-third": {
+   "version": 2,
+   "presetId": "conference-lower-third",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 48,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": true,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.6,
+   "borderRadiusPx": 12,
+   "padding": {
+    "top": 18,
+    "right": 26,
+    "bottom": 18,
+    "left": 26
+   },
+   "margin": {
+    "top": 54,
+    "right": 134,
+    "bottom": 54,
+    "left": 134
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "led-high-contrast": {
+   "version": 2,
+   "presetId": "led-high-contrast",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 64,
+   "fontWeight": 800,
+   "italic": false,
+   "textColor": "#ffeb3b",
+   "lineHeight": 1.25,
+   "letterSpacingPx": 0.5,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffffff",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.85,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 20,
+    "right": 28,
+    "bottom": 20,
+    "left": 28
+   },
+   "margin": {
+    "top": 32,
+    "right": 38,
+    "bottom": 32,
+    "left": 38
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "subtitle-band": {
+   "version": 2,
+   "presetId": "subtitle-band",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.35,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 1,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 16,
+    "right": 48,
+    "bottom": 16,
+    "left": 48
+   },
+   "margin": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "vAlign": "bottom",
+   "pageBackground": "black"
+  },
+  "minimal-floating": {
+   "version": 2,
+   "presetId": "minimal-floating",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 40,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": true,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.45,
+   "borderRadiusPx": 16,
+   "padding": {
+    "top": 12,
+    "right": 22,
+    "bottom": 12,
+    "left": 22
+   },
+   "margin": {
+    "top": 48,
+    "right": 480,
+    "bottom": 64,
+    "left": 480
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "cinema-outline": {
+   "version": 2,
+   "presetId": "cinema-outline",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 52,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 3,
+   "outlineColor": "#000000",
+   "textShadow": true,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 8,
+    "right": 16,
+    "bottom": 8,
+    "left": 16
+   },
+   "margin": {
+    "top": 54,
+    "right": 160,
+    "bottom": 64,
+    "left": 160
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "news-left": {
+   "version": 2,
+   "presetId": "news-left",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#0b3d91",
+   "backgroundOpacity": 0.92,
+   "borderRadiusPx": 6,
+   "padding": {
+    "top": 16,
+    "right": 30,
+    "bottom": 16,
+    "left": 30
+   },
+   "margin": {
+    "top": 54,
+    "right": 520,
+    "bottom": 72,
+    "left": 96
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "glass-light": {
+   "version": 2,
+   "presetId": "glass-light",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#111827",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#1d4ed8",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#ffffff",
+   "backgroundOpacity": 0.86,
+   "borderRadiusPx": 22,
+   "padding": {
+    "top": 16,
+    "right": 30,
+    "bottom": 16,
+    "left": 30
+   },
+   "margin": {
+    "top": 54,
+    "right": 260,
+    "bottom": 60,
+    "left": 260
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "top-banner": {
+   "version": 2,
+   "presetId": "top-banner",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 42,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#111827",
+   "backgroundOpacity": 0.88,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 14,
+    "right": 40,
+    "bottom": 14,
+    "left": 40
+   },
+   "margin": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "vAlign": "top",
+   "pageBackground": "transparent"
+  },
+  "large-print": {
+   "version": 2,
+   "presetId": "large-print",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 76,
+   "fontWeight": 800,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.2,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.92,
+   "borderRadiusPx": 8,
+   "padding": {
+    "top": 18,
+    "right": 30,
+    "bottom": 18,
+    "left": 30
+   },
+   "margin": {
+    "top": 40,
+    "right": 60,
+    "bottom": 40,
+    "left": 60
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "broadcast-standard": {
+   "version": 2,
+   "presetId": "broadcast-standard",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 46,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.25,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": false,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.8,
+   "borderRadiusPx": 4,
+   "padding": {
+    "top": 10,
+    "right": 22,
+    "bottom": 10,
+    "left": 22
+   },
+   "margin": {
+    "top": 54,
+    "right": 192,
+    "bottom": 60,
+    "left": 192
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "streaming-clean": {
+   "version": 2,
+   "presetId": "streaming-clean",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 50,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 2,
+   "outlineColor": "#000000",
+   "textShadow": true,
+   "highlightNew": true,
+   "highlightColor": "#fde68a",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 6,
+    "right": 12,
+    "bottom": 6,
+    "left": 12
+   },
+   "margin": {
+    "top": 54,
+    "right": 240,
+    "bottom": 80,
+    "left": 240
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "max-contrast": {
+   "version": 2,
+   "presetId": "max-contrast",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 58,
+   "fontWeight": 800,
+   "italic": false,
+   "textColor": "#ffeb3b",
+   "lineHeight": 1.22,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffffff",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 1,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 18,
+    "right": 28,
+    "bottom": 18,
+    "left": 28
+   },
+   "margin": {
+    "top": 40,
+    "right": 80,
+    "bottom": 40,
+    "left": 80
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "easy-read": {
+   "version": 2,
+   "presetId": "easy-read",
+   "fontFamily": "Verdana, \"Noto Sans\", sans-serif",
+   "fontSizePx": 46,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#1f2937",
+   "lineHeight": 1.55,
+   "letterSpacingPx": 1,
+   "wordSpacingPx": 6,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#b45309",
+   "highlightMs": 2000,
+   "olderOpacity": 0.6,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#fdf6e3",
+   "backgroundOpacity": 0.96,
+   "borderRadiusPx": 14,
+   "padding": {
+    "top": 18,
+    "right": 30,
+    "bottom": 18,
+    "left": 30
+   },
+   "margin": {
+    "top": 54,
+    "right": 200,
+    "bottom": 56,
+    "left": 200
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "night-soft": {
+   "version": 2,
+   "presetId": "night-soft",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 46,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#e5e7eb",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#93c5fd",
+   "highlightMs": 1500,
+   "olderOpacity": 0.55,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#0f172a",
+   "backgroundOpacity": 0.72,
+   "borderRadiusPx": 14,
+   "padding": {
+    "top": 16,
+    "right": 28,
+    "bottom": 16,
+    "left": 28
+   },
+   "margin": {
+    "top": 54,
+    "right": 220,
+    "bottom": 56,
+    "left": 220
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "brand-accent": {
+   "version": 2,
+   "presetId": "brand-accent",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 46,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#fcd34d",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#4c1d95",
+   "backgroundOpacity": 0.9,
+   "borderRadiusPx": 18,
+   "padding": {
+    "top": 16,
+    "right": 30,
+    "bottom": 16,
+    "left": 30
+   },
+   "margin": {
+    "top": 54,
+    "right": 220,
+    "bottom": 60,
+    "left": 220
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "side-screen": {
+   "version": 2,
+   "presetId": "side-screen",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 68,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.28,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 4,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.5,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "margin": {
+    "top": 80,
+    "right": 110,
+    "bottom": 80,
+    "left": 110
+   },
+   "vAlign": "middle",
+   "pageBackground": "black"
+  },
+  "chroma-key": {
+   "version": 2,
+   "presetId": "chroma-key",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 52,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 3,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": false,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 8,
+    "right": 16,
+    "bottom": 8,
+    "left": 16
+   },
+   "margin": {
+    "top": 54,
+    "right": 160,
+    "bottom": 64,
+    "left": 160
+   },
+   "vAlign": "bottom",
+   "pageBackground": "chroma-green"
+  },
+  "ticker-one-line": {
+   "version": 2,
+   "presetId": "ticker-one-line",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 40,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 1,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.85,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 12,
+    "right": 32,
+    "bottom": 12,
+    "left": 32
+   },
+   "margin": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "webinar-corner": {
+   "version": 2,
+   "presetId": "webinar-corner",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 34,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.35,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 3,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#111827",
+   "backgroundOpacity": 0.82,
+   "borderRadiusPx": 14,
+   "padding": {
+    "top": 14,
+    "right": 20,
+    "bottom": 14,
+    "left": 20
+   },
+   "margin": {
+    "top": 40,
+    "right": 48,
+    "bottom": 48,
+    "left": 1000
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "grand-hall": {
+   "version": 2,
+   "presetId": "grand-hall",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 70,
+   "fontWeight": 800,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.22,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffd166",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#05070d",
+   "backgroundOpacity": 0.84,
+   "borderRadiusPx": 10,
+   "padding": {
+    "top": 18,
+    "right": 34,
+    "bottom": 18,
+    "left": 34
+   },
+   "margin": {
+    "top": 40,
+    "right": 110,
+    "bottom": 44,
+    "left": 110
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "scientific-slim": {
+   "version": 2,
+   "presetId": "scientific-slim",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 40,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#7dd3fc",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#0b1f3a",
+   "backgroundOpacity": 0.8,
+   "borderRadiusPx": 10,
+   "padding": {
+    "top": 12,
+    "right": 24,
+    "bottom": 12,
+    "left": 24
+   },
+   "margin": {
+    "top": 54,
+    "right": 300,
+    "bottom": 24,
+    "left": 300
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "panel-discussion": {
+   "version": 2,
+   "presetId": "panel-discussion",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 42,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 3,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.55,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#111827",
+   "backgroundOpacity": 0.8,
+   "borderRadiusPx": 14,
+   "padding": {
+    "top": 16,
+    "right": 28,
+    "bottom": 16,
+    "left": 28
+   },
+   "margin": {
+    "top": 54,
+    "right": 240,
+    "bottom": 48,
+    "left": 240
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "zoom-meeting": {
+   "version": 2,
+   "presetId": "zoom-meeting",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 38,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#93c5fd",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#1f2937",
+   "backgroundOpacity": 0.86,
+   "borderRadiusPx": 14,
+   "padding": {
+    "top": 12,
+    "right": 24,
+    "bottom": 12,
+    "left": 24
+   },
+   "margin": {
+    "top": 54,
+    "right": 360,
+    "bottom": 150,
+    "left": 360
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "meeting-top-strip": {
+   "version": 2,
+   "presetId": "meeting-top-strip",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 34,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#93c5fd",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#0f172a",
+   "backgroundOpacity": 0.82,
+   "borderRadiusPx": 12,
+   "padding": {
+    "top": 10,
+    "right": 22,
+    "bottom": 10,
+    "left": 22
+   },
+   "margin": {
+    "top": 18,
+    "right": 420,
+    "bottom": 54,
+    "left": 420
+   },
+   "vAlign": "top",
+   "pageBackground": "transparent"
+  },
+  "corporate-clean": {
+   "version": 2,
+   "presetId": "corporate-clean",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#0f172a",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#1f6feb",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#ffffff",
+   "backgroundOpacity": 0.93,
+   "borderRadiusPx": 12,
+   "padding": {
+    "top": 16,
+    "right": 30,
+    "bottom": 16,
+    "left": 30
+   },
+   "margin": {
+    "top": 54,
+    "right": 240,
+    "bottom": 56,
+    "left": 240
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "screen-share-side": {
+   "version": 2,
+   "presetId": "screen-share-side",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 36,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.35,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 4,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.6,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#111827",
+   "backgroundOpacity": 0.88,
+   "borderRadiusPx": 16,
+   "padding": {
+    "top": 18,
+    "right": 22,
+    "bottom": 18,
+    "left": 22
+   },
+   "margin": {
+    "top": 120,
+    "right": 28,
+    "bottom": 120,
+    "left": 1000
+   },
+   "vAlign": "middle",
+   "pageBackground": "transparent"
+  },
+  "medical-rounds": {
+   "version": 2,
+   "presetId": "medical-rounds",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 34,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 3,
+   "textAlign": "left",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#fde68a",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.78,
+   "borderRadiusPx": 10,
+   "padding": {
+    "top": 12,
+    "right": 20,
+    "bottom": 12,
+    "left": 20
+   },
+   "margin": {
+    "top": 24,
+    "right": 900,
+    "bottom": 54,
+    "left": 40
+   },
+   "vAlign": "top",
+   "pageBackground": "transparent"
+  },
+  "classroom-projector": {
+   "version": 2,
+   "presetId": "classroom-projector",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 56,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#111827",
+   "lineHeight": 1.28,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#c2410c",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#ffffff",
+   "backgroundOpacity": 0.96,
+   "borderRadiusPx": 10,
+   "padding": {
+    "top": 16,
+    "right": 30,
+    "bottom": 16,
+    "left": 30
+   },
+   "margin": {
+    "top": 36,
+    "right": 140,
+    "bottom": 40,
+    "left": 140
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "online-course": {
+   "version": 2,
+   "presetId": "online-course",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": false,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "sentence",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0.6,
+   "borderRadiusPx": 6,
+   "padding": {
+    "top": 8,
+    "right": 18,
+    "bottom": 8,
+    "left": 18
+   },
+   "margin": {
+    "top": 54,
+    "right": 300,
+    "bottom": 130,
+    "left": 300
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "web-video": {
+   "version": 2,
+   "presetId": "web-video",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 42,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": false,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "sentence",
+   "smoothScroll": true,
+   "backgroundColor": "#080808",
+   "backgroundOpacity": 0.75,
+   "borderRadiusPx": 4,
+   "padding": {
+    "top": 6,
+    "right": 14,
+    "bottom": 6,
+    "left": 14
+   },
+   "margin": {
+    "top": 54,
+    "right": 320,
+    "bottom": 96,
+    "left": 320
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "language-learning": {
+   "version": 2,
+   "presetId": "language-learning",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 44,
+   "fontWeight": 500,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.45,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 4,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#fbbf24",
+   "highlightMs": 3000,
+   "olderOpacity": 0.85,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#0c2d48",
+   "backgroundOpacity": 0.88,
+   "borderRadiusPx": 16,
+   "padding": {
+    "top": 16,
+    "right": 28,
+    "bottom": 16,
+    "left": 28
+   },
+   "margin": {
+    "top": 54,
+    "right": 220,
+    "bottom": 48,
+    "left": 220
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "kids-class": {
+   "version": 2,
+   "presetId": "kids-class",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 58,
+   "fontWeight": 800,
+   "italic": false,
+   "textColor": "#1f2937",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#ea580c",
+   "highlightMs": 2500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#fef3c7",
+   "backgroundOpacity": 0.97,
+   "borderRadiusPx": 28,
+   "padding": {
+    "top": 18,
+    "right": 32,
+    "bottom": 18,
+    "left": 32
+   },
+   "margin": {
+    "top": 40,
+    "right": 160,
+    "bottom": 44,
+    "left": 160
+   },
+   "vAlign": "bottom",
+   "pageBackground": "transparent"
+  },
+  "worship-service": {
+   "version": 2,
+   "presetId": "worship-service",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 62,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#fdf6e3",
+   "lineHeight": 1.35,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 3,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": true,
+   "highlightColor": "#fcd34d",
+   "highlightMs": 1500,
+   "olderOpacity": 0.5,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "margin": {
+    "top": 100,
+    "right": 160,
+    "bottom": 100,
+    "left": 160
+   },
+   "vAlign": "middle",
+   "pageBackground": "black"
+  },
+  "theatre-surtitles": {
+   "version": 2,
+   "presetId": "theatre-surtitles",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 58,
+   "fontWeight": 600,
+   "italic": false,
+   "textColor": "#fff8e1",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 0,
+   "outlineColor": "#000000",
+   "textShadow": false,
+   "highlightNew": false,
+   "highlightColor": "#ffe066",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "sentence",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "margin": {
+    "top": 40,
+    "right": 80,
+    "bottom": 40,
+    "left": 80
+   },
+   "vAlign": "middle",
+   "pageBackground": "black"
+  },
+  "game-stream": {
+   "version": 2,
+   "presetId": "game-stream",
+   "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+   "fontSizePx": 38,
+   "fontWeight": 700,
+   "italic": false,
+   "textColor": "#ffffff",
+   "lineHeight": 1.3,
+   "letterSpacingPx": 0,
+   "wordSpacingPx": 0,
+   "maxLines": 2,
+   "textAlign": "center",
+   "outlineWidthPx": 3,
+   "outlineColor": "#000000",
+   "textShadow": true,
+   "highlightNew": true,
+   "highlightColor": "#a5f3fc",
+   "highlightMs": 1500,
+   "olderOpacity": 0.7,
+   "captionFlow": "continuous",
+   "smoothScroll": true,
+   "backgroundColor": "#000000",
+   "backgroundOpacity": 0,
+   "borderRadiusPx": 0,
+   "padding": {
+    "top": 6,
+    "right": 12,
+    "bottom": 6,
+    "left": 12
+   },
+   "margin": {
+    "top": 24,
+    "right": 420,
+    "bottom": 54,
+    "left": 420
+   },
+   "vAlign": "top",
+   "pageBackground": "transparent"
+  }
+ },
+ "presetOrder": [
+  "conference-lower-third",
+  "glass-light",
+  "top-banner",
+  "minimal-floating",
+  "night-soft",
+  "brand-accent",
+  "grand-hall",
+  "scientific-slim",
+  "panel-discussion",
+  "zoom-meeting",
+  "meeting-top-strip",
+  "corporate-clean",
+  "screen-share-side",
+  "medical-rounds",
+  "classroom-projector",
+  "online-course",
+  "web-video",
+  "language-learning",
+  "kids-class",
+  "led-high-contrast",
+  "subtitle-band",
+  "side-screen",
+  "max-contrast",
+  "cinema-outline",
+  "news-left",
+  "broadcast-standard",
+  "streaming-clean",
+  "webinar-corner",
+  "ticker-one-line",
+  "chroma-key",
+  "game-stream",
+  "worship-service",
+  "theatre-surtitles",
+  "large-print",
+  "easy-read"
+ ],
+ "defaultPresetId": "conference-lower-third",
+ "defaultStyle": {
+  "version": 2,
+  "presetId": "conference-lower-third",
+  "fontFamily": "\"Noto Sans\", \"Be Vietnam Pro\", Arial, \"Segoe UI\", sans-serif",
+  "fontSizePx": 48,
+  "fontWeight": 700,
+  "italic": false,
+  "textColor": "#ffffff",
+  "lineHeight": 1.3,
+  "letterSpacingPx": 0,
+  "wordSpacingPx": 0,
+  "maxLines": 2,
+  "textAlign": "center",
+  "outlineWidthPx": 0,
+  "outlineColor": "#000000",
+  "textShadow": true,
+  "highlightNew": true,
+  "highlightColor": "#ffe066",
+  "highlightMs": 1500,
+  "olderOpacity": 0.7,
+  "captionFlow": "continuous",
+  "smoothScroll": true,
+  "backgroundColor": "#000000",
+  "backgroundOpacity": 0.6,
+  "borderRadiusPx": 12,
+  "padding": {
+   "top": 18,
+   "right": 26,
+   "bottom": 18,
+   "left": 26
+  },
+  "margin": {
+   "top": 54,
+   "right": 134,
+   "bottom": 54,
+   "left": 134
+  },
+  "vAlign": "bottom",
+  "pageBackground": "transparent"
+ },
+ "languages": [
+  {
+   "code": "vi",
+   "vi": "Tiếng Việt",
+   "en": "Vietnamese"
+  },
+  {
+   "code": "en",
+   "vi": "Tiếng Anh",
+   "en": "English"
+  },
+  {
+   "code": "zh-Hans",
+   "vi": "Tiếng Trung (giản thể)",
+   "en": "Chinese (Simplified)"
+  },
+  {
+   "code": "zh-Hant",
+   "vi": "Tiếng Trung (phồn thể)",
+   "en": "Chinese (Traditional)"
+  },
+  {
+   "code": "ja",
+   "vi": "Tiếng Nhật",
+   "en": "Japanese"
+  },
+  {
+   "code": "ko",
+   "vi": "Tiếng Hàn",
+   "en": "Korean"
+  },
+  {
+   "code": "fr",
+   "vi": "Tiếng Pháp",
+   "en": "French"
+  },
+  {
+   "code": "de",
+   "vi": "Tiếng Đức",
+   "en": "German"
+  },
+  {
+   "code": "es",
+   "vi": "Tiếng Tây Ban Nha",
+   "en": "Spanish"
+  },
+  {
+   "code": "ru",
+   "vi": "Tiếng Nga",
+   "en": "Russian"
+  },
+  {
+   "code": "th",
+   "vi": "Tiếng Thái",
+   "en": "Thai"
+  },
+  {
+   "code": "lo",
+   "vi": "Tiếng Lào",
+   "en": "Lao"
+  },
+  {
+   "code": "km",
+   "vi": "Tiếng Khmer",
+   "en": "Khmer"
+  },
+  {
+   "code": "id",
+   "vi": "Tiếng Indonesia",
+   "en": "Indonesian"
+  },
+  {
+   "code": "ms",
+   "vi": "Tiếng Mã Lai",
+   "en": "Malay"
+  },
+  {
+   "code": "fil",
+   "vi": "Tiếng Philippines",
+   "en": "Filipino"
+  },
+  {
+   "code": "my",
+   "vi": "Tiếng Miến Điện",
+   "en": "Burmese"
+  },
+  {
+   "code": "hi",
+   "vi": "Tiếng Hindi",
+   "en": "Hindi"
+  },
+  {
+   "code": "ar",
+   "vi": "Tiếng Ả Rập",
+   "en": "Arabic"
+  },
+  {
+   "code": "pt-BR",
+   "vi": "Tiếng Bồ Đào Nha (Brazil)",
+   "en": "Portuguese (Brazil)"
+  },
+  {
+   "code": "pt-PT",
+   "vi": "Tiếng Bồ Đào Nha (Bồ Đào Nha)",
+   "en": "Portuguese (Portugal)"
+  },
+  {
+   "code": "it",
+   "vi": "Tiếng Ý",
+   "en": "Italian"
+  },
+  {
+   "code": "nl",
+   "vi": "Tiếng Hà Lan",
+   "en": "Dutch"
+  },
+  {
+   "code": "pl",
+   "vi": "Tiếng Ba Lan",
+   "en": "Polish"
+  },
+  {
+   "code": "tr",
+   "vi": "Tiếng Thổ Nhĩ Kỳ",
+   "en": "Turkish"
+  },
+  {
+   "code": "uk",
+   "vi": "Tiếng Ukraina",
+   "en": "Ukrainian"
+  },
+  {
+   "code": "af",
+   "vi": "Tiếng Afrikaans",
+   "en": "Afrikaans"
+  },
+  {
+   "code": "ak",
+   "vi": "Tiếng Akan",
+   "en": "Akan"
+  },
+  {
+   "code": "sq",
+   "vi": "Tiếng Albania",
+   "en": "Albanian"
+  },
+  {
+   "code": "am",
+   "vi": "Tiếng Amharic",
+   "en": "Amharic"
+  },
+  {
+   "code": "hy",
+   "vi": "Tiếng Armenia",
+   "en": "Armenian"
+  },
+  {
+   "code": "az",
+   "vi": "Tiếng Azerbaijan",
+   "en": "Azerbaijani"
+  },
+  {
+   "code": "eu",
+   "vi": "Tiếng Basque",
+   "en": "Basque"
+  },
+  {
+   "code": "be",
+   "vi": "Tiếng Belarus",
+   "en": "Belarusian"
+  },
+  {
+   "code": "bn",
+   "vi": "Tiếng Bengal",
+   "en": "Bengali"
+  },
+  {
+   "code": "bg",
+   "vi": "Tiếng Bulgaria",
+   "en": "Bulgarian"
+  },
+  {
+   "code": "ca",
+   "vi": "Tiếng Catalan",
+   "en": "Catalan"
+  },
+  {
+   "code": "hr",
+   "vi": "Tiếng Croatia",
+   "en": "Croatian"
+  },
+  {
+   "code": "cs",
+   "vi": "Tiếng Séc",
+   "en": "Czech"
+  },
+  {
+   "code": "da",
+   "vi": "Tiếng Đan Mạch",
+   "en": "Danish"
+  },
+  {
+   "code": "et",
+   "vi": "Tiếng Estonia",
+   "en": "Estonian"
+  },
+  {
+   "code": "fi",
+   "vi": "Tiếng Phần Lan",
+   "en": "Finnish"
+  },
+  {
+   "code": "gl",
+   "vi": "Tiếng Galicia",
+   "en": "Galician"
+  },
+  {
+   "code": "ka",
+   "vi": "Tiếng Gruzia",
+   "en": "Georgian"
+  },
+  {
+   "code": "el",
+   "vi": "Tiếng Hy Lạp",
+   "en": "Greek"
+  },
+  {
+   "code": "gu",
+   "vi": "Tiếng Gujarat",
+   "en": "Gujarati"
+  },
+  {
+   "code": "ha",
+   "vi": "Tiếng Hausa",
+   "en": "Hausa"
+  },
+  {
+   "code": "he",
+   "vi": "Tiếng Do Thái",
+   "en": "Hebrew"
+  },
+  {
+   "code": "hu",
+   "vi": "Tiếng Hungary",
+   "en": "Hungarian"
+  },
+  {
+   "code": "is",
+   "vi": "Tiếng Iceland",
+   "en": "Icelandic"
+  },
+  {
+   "code": "jv",
+   "vi": "Tiếng Java",
+   "en": "Javanese"
+  },
+  {
+   "code": "kn",
+   "vi": "Tiếng Kannada",
+   "en": "Kannada"
+  },
+  {
+   "code": "kk",
+   "vi": "Tiếng Kazakh",
+   "en": "Kazakh"
+  },
+  {
+   "code": "rw",
+   "vi": "Tiếng Kinyarwanda",
+   "en": "Kinyarwanda"
+  },
+  {
+   "code": "lv",
+   "vi": "Tiếng Latvia",
+   "en": "Latvian"
+  },
+  {
+   "code": "lt",
+   "vi": "Tiếng Litva",
+   "en": "Lithuanian"
+  },
+  {
+   "code": "mk",
+   "vi": "Tiếng Macedonia",
+   "en": "Macedonian"
+  },
+  {
+   "code": "ml",
+   "vi": "Tiếng Malayalam",
+   "en": "Malayalam"
+  },
+  {
+   "code": "mr",
+   "vi": "Tiếng Marathi",
+   "en": "Marathi"
+  },
+  {
+   "code": "mn",
+   "vi": "Tiếng Mông Cổ",
+   "en": "Mongolian"
+  },
+  {
+   "code": "ne",
+   "vi": "Tiếng Nepal",
+   "en": "Nepali"
+  },
+  {
+   "code": "no",
+   "vi": "Tiếng Na Uy",
+   "en": "Norwegian"
+  },
+  {
+   "code": "fa",
+   "vi": "Tiếng Ba Tư",
+   "en": "Persian"
+  },
+  {
+   "code": "pa",
+   "vi": "Tiếng Punjab",
+   "en": "Punjabi"
+  },
+  {
+   "code": "ro",
+   "vi": "Tiếng Romania",
+   "en": "Romanian"
+  },
+  {
+   "code": "sr",
+   "vi": "Tiếng Serbia",
+   "en": "Serbian"
+  },
+  {
+   "code": "sd",
+   "vi": "Tiếng Sindh",
+   "en": "Sindhi"
+  },
+  {
+   "code": "si",
+   "vi": "Tiếng Sinhala",
+   "en": "Sinhala"
+  },
+  {
+   "code": "sk",
+   "vi": "Tiếng Slovakia",
+   "en": "Slovak"
+  },
+  {
+   "code": "sl",
+   "vi": "Tiếng Slovenia",
+   "en": "Slovenian"
+  },
+  {
+   "code": "su",
+   "vi": "Tiếng Sunda",
+   "en": "Sundanese"
+  },
+  {
+   "code": "sw",
+   "vi": "Tiếng Swahili",
+   "en": "Swahili"
+  },
+  {
+   "code": "sv",
+   "vi": "Tiếng Thụy Điển",
+   "en": "Swedish"
+  },
+  {
+   "code": "ta",
+   "vi": "Tiếng Tamil",
+   "en": "Tamil"
+  },
+  {
+   "code": "te",
+   "vi": "Tiếng Telugu",
+   "en": "Telugu"
+  },
+  {
+   "code": "ur",
+   "vi": "Tiếng Urdu",
+   "en": "Urdu"
+  },
+  {
+   "code": "uz",
+   "vi": "Tiếng Uzbek",
+   "en": "Uzbek"
+  },
+  {
+   "code": "zu",
+   "vi": "Tiếng Zulu",
+   "en": "Zulu"
+  }
+ ],
+ "maxTargets": 4,
+ "defaultHotkeys": {
+  "toggleTranslate": "CommandOrControl+Alt+T",
+  "toggleOverlay": "CommandOrControl+Alt+O",
+  "editOverlay": "CommandOrControl+Alt+E",
+  "toggleMute": "CommandOrControl+Alt+M",
+  "clearCaption": "CommandOrControl+Alt+C",
+  "fontUp": "CommandOrControl+Alt+=",
+  "fontDown": "CommandOrControl+Alt+-",
+  "nextPreset": "CommandOrControl+Alt+P",
+  "openAdmin": "CommandOrControl+Alt+A"
+ },
+ "hotkeyActions": [
+  "toggleTranslate",
+  "toggleOverlay",
+  "editOverlay",
+  "toggleMute",
+  "clearCaption",
+  "fontUp",
+  "fontDown",
+  "nextPreset",
+  "openAdmin"
+ ],
+ "defaultTextRouting": {
+  "order": "key-first",
+  "models": [
+   {
+    "id": "gemini-3.5-flash-lite",
+    "provider": "google",
+    "rpd": 500,
+    "rpm": 15,
+    "tpm": 250000,
+    "enabled": true
+   },
+   {
+    "id": "gemini-3.1-flash-lite",
+    "provider": "google",
+    "rpd": 500,
+    "rpm": 15,
+    "tpm": 250000,
+    "enabled": true
+   },
+   {
+    "id": "gpt-6-luna",
+    "provider": "openai",
+    "rpd": 1000000,
+    "rpm": 500,
+    "tpm": 2000000,
+    "enabled": true
+   }
+  ]
+ }
+}

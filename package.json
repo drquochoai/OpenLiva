@@ -1,0 +1,73 @@
+{
+  "name": "openliva",
+  "version": "1.0.1",
+  "private": true,
+  "description": "OpenLiva — phiên dịch hội nghị thời gian thực, chạy tại máy (BYOK). Mã nguồn mở AGPL-3.0.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "//": [
+    "=== XUẤT FILE: chỉ cần nhớ 3 lệnh này. File ra nằm trong thư mục release/ ===",
+    "npm run win:setup     -> Windows, bản CÀI ĐẶT:   OpenLiva_<phiên bản>_x64-setup.exe",
+    "npm run win:portable  -> Windows, bản PORTABLE:  OpenLiva-Portable-<phiên bản>.exe (chạy ngay, không cần cài)",
+    "npm run apk           -> Android, file APK:      OpenLiva-<phiên bản>-arm64.apk (hầu hết điện thoại hiện nay)",
+    "Các lệnh còn lại trong scripts dành cho lập trình viên, không cần quan tâm."
+  ],
+  "scripts": {
+    "// 1": "===== XUẤT FILE: 3 lệnh cần dùng (kết quả ở thư mục release/) =====",
+    "// 2": "Windows: file cài đặt (setup)",
+    "win:setup": "tauri build --bundles nsis && node scripts/package-app.mjs --setup-only",
+    "// 3": "Windows: file portable (chạy ngay, không cần cài)",
+    "win:portable": "npm run build",
+    "// 4": "Android: file APK cho điện thoại",
+    "apk": "node scripts/android.mjs --target aarch64 --release",
+    "// 5": "===== CÁC LỆNH DƯỚI ĐÂY dành cho lập trình viên =====",
+    "dev": "npm run shared:export && concurrently -k -n server,web,build -c cyan,magenta,gray \"cargo run --manifest-path src-tauri/Cargo.toml -- --server\" \"vite\" \"vite build --watch --mode development\"",
+    "dev:app": "npm run build:web && cargo run --manifest-path src-tauri/Cargo.toml",
+    "typecheck": "tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "lint:rust": "cargo clippy --manifest-path src-tauri/Cargo.toml --release --features custom-protocol",
+    "check": "npm run typecheck && npm test && npm run test:rust",
+    "build:web": "npm run shared:export && vite build",
+    "build": "npm run build:web && cargo build --release --features custom-protocol --manifest-path src-tauri/Cargo.toml && node scripts/package-app.mjs",
+    "build:installer": "tauri build",
+    "release": "npm run check && tauri build && node scripts/package-app.mjs --installer",
+    "start": "node scripts/start.mjs",
+    "shared:export": "tsx scripts/export-shared.ts",
+    "icon": "node scripts/make-icon.mjs && tauri icon assets/icon.png -o src-tauri/icons",
+    "clean": "node scripts/clean.mjs",
+    "tauri": "tauri",
+    "android": "node scripts/android.mjs",
+    "android:run": "node scripts/android.mjs --run",
+    "android:phone": "node scripts/android.mjs --target aarch64 --run",
+    "android:check": "node scripts/android.mjs --check --target aarch64"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans": "^5.3.0",
+    "@tauri-apps/cli": "^2.12.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "concurrently": "^10.0.6",
+    "flag-icons": "^7.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0",
+    "ws": "^8.22.1"
+  },
+  "author": {
+    "name": "OpenLiva"
+  },
+  "homepage": "https://github.com/drquochoai/openliva",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drquochoai/openliva.git"
+  }
+}
