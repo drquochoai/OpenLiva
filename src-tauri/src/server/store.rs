@@ -102,6 +102,7 @@ pub static PROVIDER_SETTINGS_SCHEMA: Lazy<S> = Lazy::new(|| {
         ("voiceChain", chain_schema()),
         ("autoFailover", S::Bool),
         ("soniox", S::Obj(vec![("model", tstr_re(1, 60, r"^[a-zA-Z0-9._-]+$"))])),
+        ("google", opt(S::Obj(vec![("voiceModel", tstr_re(1, 80, r"^[a-zA-Z0-9._-]+$"))]))),
         ("chainVersion", opt(int(0.0, 100.0))),
     ])
 });
@@ -227,11 +228,13 @@ pub fn migrate_providers(raw: &Value) -> ProviderSettings {
     }
     let voice = normalize_chain(&with_openai(chain("voiceChain")), true);
     let soniox_model = p.get("soniox").and_then(|s| s.get("model")).and_then(|m| m.as_str()).map(String::from).unwrap_or(d.soniox.model.clone());
+    let google_voice = p.get("google").and_then(|s| s.get("voiceModel")).and_then(|m| m.as_str()).map(String::from).unwrap_or(d.google.voice_model.clone());
     ProviderSettings {
         subtitle_chain: subtitle,
         voice_chain: voice,
         auto_failover: p.get("autoFailover").and_then(|v| v.as_bool()).unwrap_or(d.auto_failover),
         soniox: crate::shared::providers::SonioxSettings { model: soniox_model },
+        google: crate::shared::providers::GoogleSettings { voice_model: google_voice },
         chain_version: Some(CHAIN_VERSION),
     }
 }
@@ -430,5 +433,26 @@ impl SettingsStore {
         if let Err(e) = crate::util::write_atomic(&self.file, json.as_bytes()) {
             LOG.error(format!("Không lưu được settings.json: {e}. Thay đổi chỉ còn trong bộ nhớ tới khi tắt server."));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn google_voice_model_defaults_to_gemini_4_and_keeps_choice() {
+        // Cài đặt cũ chưa có mục google → mặc định Gemini 4.
+        let old = json!({ "soniox": { "model": "stt-rt-v6" } });
+        assert_eq!(migrate_providers(&old).google.voice_model, "gemini-4-live-translate");
+        // Operator chọn lại bản 3.5 → giữ nguyên, lưu/đọc lại vẫn đúng.
+        let chosen = json!({ "soniox": { "model": "stt-rt-v6" }, "google": { "voiceModel": "gemini-3.5-live-translate-preview" } });
+        let p = migrate_providers(&chosen);
+        assert_eq!(p.google.voice_model, "gemini-3.5-live-translate-preview");
+        let round = serde_json::to_value(&p).unwrap();
+        assert_eq!(round["google"]["voiceModel"], "gemini-3.5-live-translate-preview");
+        assert_eq!(migrate_providers(&round).google.voice_model, "gemini-3.5-live-translate-preview");
+        // Tên model lạ (ký tự không hợp lệ) bị loại ở schema.
+        assert!(parse(&PROVIDER_SETTINGS_SCHEMA, &json!({ "subtitleChain": [], "voiceChain": [], "autoFailover": true, "soniox": { "model": "x" }, "google": { "voiceModel": "bad model!" } })).is_err());
     }
 }

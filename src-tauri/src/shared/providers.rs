@@ -119,6 +119,22 @@ pub struct SonioxSettings {
     pub model: String,
 }
 
+/// Model Google Live Translate mặc định (thay thế trực tiếp bản 3.5, cùng cấu hình phiên).
+pub const DEFAULT_GOOGLE_VOICE_MODEL: &str = "gemini-4-live-translate";
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct GoogleSettings {
+    /// Model Live Translate cho GIỌNG và PHỤ ĐỀ dịch thẳng, vd "gemini-4-live-translate".
+    pub voice_model: String,
+}
+
+impl Default for GoogleSettings {
+    fn default() -> Self {
+        GoogleSettings { voice_model: DEFAULT_GOOGLE_VOICE_MODEL.into() }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ProviderSettings {
@@ -126,6 +142,8 @@ pub struct ProviderSettings {
     pub voice_chain: Vec<ChainItem>,
     pub auto_failover: bool,
     pub soniox: SonioxSettings,
+    #[serde(default)]
+    pub google: GoogleSettings,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chain_version: Option<u32>,
 }
@@ -140,6 +158,7 @@ impl Default for ProviderSettings {
             voice_chain: vec![c(ProviderId::Google), c(ProviderId::Openai)],
             auto_failover: true,
             soniox: SonioxSettings { model: "stt-rt-v6".into() },
+            google: GoogleSettings::default(),
             chain_version: Some(CHAIN_VERSION),
         }
     }

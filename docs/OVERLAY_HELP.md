@@ -15,7 +15,22 @@ Chuẩn bị: OBS Studio (https://obsproject.com), OpenLiva chạy bằng `npm r
 
 Màn chiếu chỉ thấy slide + phụ đề. Trang Admin, API key và lỗi chỉ hiện ở màn hình của bạn.
 
-### Hai màn hình, một máy
+### Hội nghị: một máy, hai màn hình, có Zoom (không cần OBS)
+
+Màn 1 = bàn điều khiển (Admin, Presenter View). Màn 2 = máy chiếu hội trường, đồng thời là màn chia sẻ lên Zoom.
+
+1. Win + P → **Mở rộng** (Extend). Chế độ *Nhân bản* làm hai màn giống hệt nhau nên không tách được phụ đề.
+2. Mở app OpenLiva cho Windows. Ở **Điều khiển trực tiếp**, ô *Màn chiếu*, bấm **Màn hình 2** (hoặc chuột phải biểu tượng
+   khay → *Hiện phụ đề ở màn hình* → Màn hình 2). Phụ đề nổi chuyển sang màn 2 và hiện luôn. Lựa chọn được nhớ cho lần sau.
+3. PowerPoint: Slide Show → *Monitor* chọn màn 2 (thường là mặc định). Phụ đề nằm trên slide, chuột bấm xuyên qua.
+4. Zoom: **Share Screen → chọn "Screen 2"** (cả màn hình), KHÔNG chọn cửa sổ PowerPoint. Chia sẻ một cửa sổ thì Zoom
+   chỉ lấy cửa sổ đó, bỏ qua phụ đề. Nếu người xem Zoom vẫn không thấy phụ đề: Zoom → Settings → Share Screen →
+   Advanced → *Screen capture mode* thử "Advanced capture without window filtering".
+5. Muốn chỉnh vị trí/cỡ chữ: **Kéo thả phụ đề** (Điều khiển trực tiếp) rồi Esc.
+
+> Chưa thử thật với máy chiếu và Zoom tại hội trường: hãy chạy thử MOCK trước giờ G và nhờ một người xem Zoom xác nhận.
+
+### Hai màn hình, một máy (OBS)
 
 - Màn 1 (của bạn): PowerPoint Presenter View, OBS, trang Admin.
 - Màn 2 (máy chiếu): chỉ Fullscreen Projector của OBS.

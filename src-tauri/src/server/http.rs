@@ -418,6 +418,11 @@ impl AppCtx {
         None
     }
 
+    /// Model Google Live Translate đang chọn (Admin → Nhà cung cấp). Trả bản sao: không giữ khóa store qua await.
+    pub fn voice_model(&self) -> String {
+        self.store.lock().get().providers.google.voice_model.clone()
+    }
+
     /// Thử key. keyValid=false mới là key sai → không lưu.
     async fn run_key_test(&self, value: &str, p: ProviderId) -> Value {
         let fail = |kind: &str, message: &str, valid: bool| json!({ "ok": false, "kind": kind, "message": message, "keyValid": valid });
@@ -448,7 +453,7 @@ impl AppCtx {
                     }
                 }
             }
-            ProviderId::Google => match test_live_key(value, &self.config.voice_model, 12_000).await {
+            ProviderId::Google => match test_live_key(value, &self.voice_model(), 12_000).await {
                 Ok(ms) => json!({ "ok": true, "ms": ms, "keyValid": true }),
                 Err((kind, msg)) => {
                     let k = kind_name(kind);
@@ -1004,7 +1009,7 @@ async fn api_status(State(s): State<Srv>) -> Response {
         "models": {
             "asr": ctx.config.asr_model,
             "text": if text_models.is_empty() { ctx.config.text_model.clone() } else { text_models.join(" → ") },
-            "voice": ctx.config.voice_model,
+            "voice": st.providers.google.voice_model,
             "soniox": st.providers.soniox.model,
         },
         "providers": {
@@ -1752,6 +1757,7 @@ pub async fn start_server(opts: StartOptions) -> Res<RunningServer> {
     let ports = if opts.ports.is_empty() { vec![env.get("OPERATOR_PORT").and_then(|p| p.parse().ok()).unwrap_or(8787)] } else { opts.ports };
     env.insert("OPERATOR_PORT".into(), ports[0].to_string());
     let config = load_config(&env)?;
+    let voice_env = env.contains_key("VOICE_MODEL");
     let log_file = configure_log_file(config.data_dir.join("logs"));
     let mut bound = None;
     let mut last_err = String::new();
@@ -1802,7 +1808,10 @@ pub async fn start_server(opts: StartOptions) -> Res<RunningServer> {
     let env_part = if has_env { format!(" + {} key trong .env", cfg.keys.len()) } else { String::new() };
     let none = if ctx.pools[&ProviderId::Google].size() == 0 { " CHƯA CÓ KEY — mở Admin → Cài đặt để dán key." } else { "" };
     LOG.info(format!("API key: {app_keys} key nhập trong Admin ({codec}){env_part}.{none}"));
-    LOG.info(format!("Model: VOICE={} · ASR={} · dịch chữ={}", cfg.voice_model, cfg.asr_model, cfg.text_model));
+    LOG.info(format!("Model: VOICE={} · ASR={} · dịch chữ={}", ctx.voice_model(), cfg.asr_model, cfg.text_model));
+    if voice_env {
+        LOG.warn("VOICE_MODEL trong .env/biến môi trường không còn dùng: chọn model Google Live Translate ở Admin → Dịch & âm thanh → Kiểu dịch & ngôn ngữ → Nhà cung cấp.");
+    }
     let others: Vec<String> = PROVIDER_IDS.iter().filter(|p| **p != ProviderId::Google && ctx.pools[*p].size() > 0).map(|p| format!("{} {} key", p.name(), ctx.pools[p].size())).collect();
     let chain: Vec<&str> = ctx.store.lock().get().providers.subtitle_chain.iter().filter(|c| c.enabled).map(|c| c.id.name()).collect();
     LOG.info(format!("Phụ đề: {}{}", chain.join(" → "), if others.is_empty() { String::new() } else { format!(" · {}", others.join(", ")) }));

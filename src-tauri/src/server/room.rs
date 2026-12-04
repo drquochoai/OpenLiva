@@ -943,12 +943,12 @@ impl Room {
         self.counters(g);
         g.engine_cost = Some(EngineCost { since: now_ms(), audio_at: g.usage.audio_seconds_sent, per_audio_s, per_wall_s });
         // Không giữ khóa store khi gọi text_quota (QuotaRouter đọc cấu hình model qua store → tự khóa chết).
-        let (soniox_model, text_models) = {
+        let (soniox_model, voice_model, text_models) = {
             let st = self.store.lock();
-            (st.get().providers.soniox.model.clone(), st.get().text_routing.models.clone())
+            (st.get().providers.soniox.model.clone(), st.get().providers.google.voice_model.clone(), st.get().text_routing.models.clone())
         };
         let model = match p {
-            ProviderId::Google => if mode == Mode::Text { self.config.asr_model.clone() } else { self.config.voice_model.clone() },
+            ProviderId::Google => if mode == Mode::Text { self.config.asr_model.clone() } else { voice_model },
             ProviderId::Openai => format!("openai:{OPENAI_TRANSLATE_MODEL}"),
             ProviderId::Soniox => format!("soniox:{soniox_model}"),
         };
@@ -1108,7 +1108,7 @@ impl Room {
                     let name = format!("VOICE→{target}");
                     (
                         name.clone(),
-                        Arc::new(GeminiLive { model: self.config.voice_model.clone(), config: voice_config(target), label: name, rotate_after_ms: self.config.asr_rotate_seconds * 1000, setup_timeout_ms: 15_000 }),
+                        Arc::new(GeminiLive { model: self.store.lock().get().providers.google.voice_model.clone(), config: voice_config(target), label: name, rotate_after_ms: self.config.asr_rotate_seconds * 1000, setup_timeout_ms: 15_000 }),
                     )
                 }
             };

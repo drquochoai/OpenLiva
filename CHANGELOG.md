@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2 (2026-12-04)
+
+- **Gemini 4 Live Translate là model mặc định** (`gemini-4-live-translate`). Admin → Dịch & âm thanh → Kiểu dịch & ngôn ngữ → Nhà cung cấp có ô chọn
+  model Google: đổi qua lại với `gemini-3.5-live-translate-preview` bất cứ lúc nào, áp dụng từ lần Bắt đầu kế tiếp.
+  Lựa chọn lưu trong `settings.json`; biến `VOICE_MODEL` trong `.env` không còn dùng (khởi động sẽ nhắc nếu còn đặt).
+- **Phụ đề nổi lên đúng màn chiếu khi một máy có hai màn hình.**
+  - Màn hình đã chọn được **nhớ** (theo tên thiết bị, vd `DISPLAY2`), mở lại app không còn nhảy về màn hình chính.
+  - Chưa chọn lần nào mà máy có từ 2 màn hình → mặc định màn hình **phụ** (máy chiếu), giống PowerPoint.
+  - Nút chọn "Màn hình 1 / Màn hình 2" ngay ở **Điều khiển trực tiếp** (ô Màn chiếu) và Cài đặt → Phụ đề nổi; bấm là
+    chuyển sang và hiện luôn. Trong khay hệ thống, chọn màn hình cũng bật phụ đề luôn.
+  - Màn hình đánh số từ trái sang phải, nhãn ghi rõ chính/phụ, trái/phải, độ phân giải.
+  - Hai màn hình khác tỉ lệ (laptop 125–150 %, máy chiếu 100 %): cửa sổ phụ đề đặt lại tới khi phủ đúng màn đích, và
+    tự kéo về nếu bị Windows dời đi (đổi chế độ chiếu, cắm lại cáp).
+  - Chỉ thấy 1 màn hình → Admin nhắc bấm Win + P → Mở rộng.
+
 ## 1.0.1 (2026-12-02)
 
 - **Bỏ hẳn dòng "Bản dùng cá nhân"** ở Overlay, trang Xem và cửa sổ ghim.

@@ -93,6 +93,10 @@ export interface ProviderSettings {
     /** Model real-time, vd "stt-rt-v6". */
     model: string;
   };
+  google: {
+    /** Model Live Translate (giọng + phụ đề dịch thẳng), vd "gemini-4-live-translate". */
+    voiceModel: string;
+  };
   /** Phiên bản thứ tự mặc định đã áp (để chỉ đổi cài đặt cũ MỘT lần, không ghi đè thứ tự người dùng tự chọn). */
   chainVersion?: number;
 }
@@ -118,8 +122,15 @@ export const DEFAULT_PROVIDER_SETTINGS: ProviderSettings = {
   ],
   autoFailover: true,
   soniox: { model: 'stt-rt-v6' },
+  google: { voiceModel: 'gemini-4-live-translate' },
   chainVersion: CHAIN_VERSION,
 };
+
+/** Model Google Live Translate cho chọn trong Admin. Đầu danh sách = mặc định. Cùng cấu hình phiên, chỉ khác tên model. */
+export const GOOGLE_VOICE_MODELS: readonly { id: string; label: string; note: [vi: string, en: string] }[] = [
+  { id: 'gemini-4-live-translate', label: 'Gemini 4 Live Translate', note: ['mặc định, bắt đầu nói nhanh hơn', 'default, starts speaking sooner'] },
+  { id: 'gemini-3.5-live-translate-preview', label: 'Gemini 3.5 Live Translate (preview)', note: ['bản cũ, dự phòng khi Gemini 4 lỗi', 'previous model, fallback if Gemini 4 misbehaves'] },
+];
 
 /** Chuẩn hóa chuỗi: bỏ trùng, bỏ id lạ, thêm nhà cung cấp còn thiếu (tắt) ở cuối để giao diện luôn đủ dòng. */
 export function normalizeChain(chain: readonly ChainItem[], pipeline: 'subtitle' | 'voice'): ChainItem[] {

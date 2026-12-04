@@ -32,6 +32,7 @@ struct DState {
     overlay_visible: bool,
     editing: bool,
     display_id: Option<i64>,
+    display_key: Option<String>,
     hotkey_results: Value,
     remote: Option<String>,
 }
@@ -46,6 +47,8 @@ pub struct Desktop {
 
 struct Display {
     id: i64,
+    /// Tên thiết bị Windows (vd "DISPLAY2") — ổn định hơn số thứ tự khi cắm/rút máy chiếu.
+    key: String,
     label: String,
     primary: bool,
     pos: tauri::PhysicalPosition<i32>,
@@ -82,25 +85,60 @@ impl Desktop {
         self.user_data.join("remote-overlay.json")
     }
 
+    fn display_file(&self) -> PathBuf {
+        self.user_data.join("overlay-display.json")
+    }
+
     fn displays(&self) -> Vec<Display> {
         let primary = self.app.primary_monitor().ok().flatten();
-        let ms = self.app.available_monitors().unwrap_or_default();
+        let mut ms = self.app.available_monitors().unwrap_or_default();
+        // Đánh số từ trái sang phải (giống cách người dùng nhìn bàn làm việc), không theo thứ tự hệ điều hành trả về.
+        ms.sort_by_key(|m| (m.position().x, m.position().y));
+        let n = ms.len();
         ms.iter()
             .enumerate()
             .map(|(i, m)| {
                 let is_primary = primary.as_ref().map(|p| p.position() == m.position() && p.size() == m.size()).unwrap_or(i == 0);
-                let name = m.name().cloned().filter(|n| !n.is_empty()).unwrap_or_else(|| format!("Màn hình {}", i + 1));
-                let name = name.trim_start_matches(r"\\.\").to_string();
-                Display { id: i as i64 + 1, label: format!("{} ({}×{})", name, m.size().width, m.size().height), primary: is_primary, pos: *m.position(), size: *m.size() }
+                let key = m.name().cloned().filter(|n| !n.is_empty()).map(|n| n.trim_start_matches(r"\\.\").to_string()).unwrap_or_else(|| format!("{}x{}@{},{}", m.size().width, m.size().height, m.position().x, m.position().y));
+                let side = if n < 2 { "" } else if i == 0 { ", bên trái" } else if i == n - 1 { ", bên phải" } else { ", ở giữa" };
+                let role = if is_primary { "chính" } else { "phụ" };
+                let label = format!("Màn hình {} ({role}{side}) · {}×{} · {key}", i + 1, m.size().width, m.size().height);
+                Display { id: i as i64 + 1, key, label, primary: is_primary, pos: *m.position(), size: *m.size() }
             })
             .collect()
     }
 
+    /// Màn hình đã chọn (lưu theo tên thiết bị, sống qua khởi động lại). Chưa chọn lần nào:
+    /// có từ 2 màn hình → màn hình PHỤ đầu tiên (thường là máy chiếu, giống PowerPoint), không thì màn hình chính.
     fn target_display(&self) -> Option<Display> {
-        let want = self.st.lock().display_id;
+        let (want_id, want_key) = {
+            let s = self.st.lock();
+            (s.display_id, s.display_key.clone())
+        };
         let mut ds = self.displays();
-        let i = ds.iter().position(|d| Some(d.id) == want).or_else(|| ds.iter().position(|d| d.primary)).unwrap_or(0);
+        let i = want_key
+            .as_ref()
+            .and_then(|k| ds.iter().position(|d| &d.key == k))
+            .or_else(|| ds.iter().position(|d| Some(d.id) == want_id))
+            .or_else(|| ds.iter().position(|d| !d.primary))
+            .or_else(|| ds.iter().position(|d| d.primary))
+            .unwrap_or(0);
         (i < ds.len()).then(|| ds.swap_remove(i))
+    }
+
+    fn choose_display(&self, id: i64) {
+        let key = self.displays().into_iter().find(|d| d.id == id).map(|d| d.key);
+        {
+            let mut s = self.st.lock();
+            s.display_id = Some(id);
+            if key.is_some() {
+                s.display_key = key.clone();
+            }
+        }
+        if let Some(k) = key {
+            let _ = std::fs::write(self.display_file(), json!({ "key": k }).to_string());
+            LOG.info(format!("Phụ đề nổi: chọn màn hình {id} ({k})"));
+        }
     }
 
     fn overlay_url(&self) -> String {
@@ -115,9 +153,15 @@ impl Desktop {
     }
 
     fn fit(&self, w: &WebviewWindow) {
-        if let Some(d) = self.target_display() {
+        let Some(d) = self.target_display() else { return };
+        // Hai màn hình khác tỉ lệ (laptop 150 %, máy chiếu 100 %): chuyển sang màn kia làm Windows tự co giãn cửa sổ
+        // theo DPI mới → đặt lại vị trí + kích thước tới khi khớp đúng khung màn hình đích.
+        for _ in 0..3 {
             let _ = w.set_position(d.pos);
             let _ = w.set_size(d.size);
+            if fits(w, &d) {
+                return;
+            }
         }
     }
 
@@ -207,9 +251,10 @@ impl Desktop {
 
     pub fn set_overlay(self: &Arc<Self>, visible: Option<bool>, display_id: Option<i64>, edit: Option<bool>) {
         if let Some(id) = display_id {
-            self.st.lock().display_id = Some(id);
+            self.choose_display(id);
             if let Some(w) = self.overlay() {
                 self.fit(&w);
+                raise_topmost(&w);
             }
         }
         match visible {
@@ -339,7 +384,8 @@ impl Desktop {
         let menu = Menu::new(app)?;
         menu.append(&MenuItem::with_id(app, "admin", "Mở trang điều khiển OpenLiva", true, None::<&str>)?)?;
         menu.append(&PredefinedMenuItem::separator(app)?)?;
-        menu.append(&CheckMenuItem::with_id(app, "overlay", "Phụ đề nổi trên màn hình", true, visible, None::<&str>)?)?;
+        let where_ = if self.displays().len() > 1 { self.target_display().map(|d| format!(" — Màn hình {}", d.id)).unwrap_or_default() } else { String::new() };
+        menu.append(&CheckMenuItem::with_id(app, "overlay", format!("Phụ đề nổi trên màn hình{where_}"), true, visible, None::<&str>)?)?;
         menu.append(&MenuItem::with_id(app, "edit", if editing { "Xong chỉnh phụ đề (khóa lại)" } else { "Chỉnh nhanh phụ đề (kéo thả)…" }, remote.is_none(), None::<&str>)?)?;
         menu.append(&PredefinedMenuItem::separator(app)?)?;
         match &remote {
@@ -354,8 +400,7 @@ impl Desktop {
             let target = self.target_display().map(|d| d.id);
             let sub = Submenu::with_id(app, "displays", "Hiện phụ đề ở màn hình", true)?;
             for d in &ds {
-                let label = format!("{}{}", d.label, if d.primary { " — chính" } else { "" });
-                sub.append(&CheckMenuItem::with_id(app, format!("disp:{}", d.id), label, true, Some(d.id) == target, None::<&str>)?)?;
+                sub.append(&CheckMenuItem::with_id(app, format!("disp:{}", d.id), &d.label, true, Some(d.id) == target, None::<&str>)?)?;
             }
             menu.append(&sub)?;
         }
@@ -407,7 +452,8 @@ impl Desktop {
                 }
                 other => {
                     if let Some(id) = other.strip_prefix("disp:").and_then(|x| x.parse::<i64>().ok()) {
-                        me.set_overlay(None, Some(id), None);
+                        // Chọn màn hình = muốn thấy phụ đề ở đó → bật luôn.
+                        me.set_overlay(Some(true), Some(id), None);
                     }
                     me.refresh_tray();
                 }
@@ -442,6 +488,12 @@ impl DesktopHost for Host {
     fn hotkey_results(&self) -> Value {
         self.0.st.lock().hotkey_results.clone()
     }
+}
+
+/// Cửa sổ phụ đề đang phủ đúng khung màn hình `d` (sai số 2 px).
+fn fits(w: &WebviewWindow, d: &Display) -> bool {
+    let (Ok(p), Ok(s)) = (w.outer_position(), w.outer_size()) else { return true };
+    (p.x - d.pos.x).abs() <= 2 && (p.y - d.pos.y).abs() <= 2 && (s.width as i64 - d.size.width as i64).abs() <= 2 && (s.height as i64 - d.size.height as i64).abs() <= 2
 }
 
 /// Ứng dụng trình chiếu đôi khi giành lớp trên cùng → đưa phụ đề lên lại.
@@ -557,6 +609,7 @@ pub fn run() {
     // Bản ghi phiên ở <home>\OpenLiva Recordings: dễ tìm, KHÔNG nằm trong Documents (thường bị OneDrive đồng bộ).
     let rec = portable_rec.unwrap_or_else(|| dirs::home_dir().unwrap_or_else(|| user_data.clone()).join("OpenLiva Recordings"));
     env.insert("RECORDINGS_DIR".into(), rec.to_string_lossy().into_owned());
+    let display_key: Option<String> = std::fs::read_to_string(user_data.join("overlay-display.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).and_then(|v| v["key"].as_str().map(String::from));
     let remote: Option<String> = std::fs::read_to_string(user_data.join("remote-overlay.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).and_then(|v| v["url"].as_str().map(String::from));
 
     let ud = user_data.clone();
@@ -584,7 +637,7 @@ pub fn run() {
                 srv,
                 user_data: ud.clone(),
                 data_dir: data_dir.clone(),
-                st: Mutex::new(DState { overlay_visible: false, editing: false, display_id: None, hotkey_results: json!({}), remote }),
+                st: Mutex::new(DState { overlay_visible: false, editing: false, display_id: None, display_key, hotkey_results: json!({}), remote }),
             });
             app.manage(d.clone());
             let ctx = d.ctx().clone();
@@ -620,6 +673,7 @@ pub fn run() {
             tauri::async_runtime::spawn(async move {
                 let mut last = String::new();
                 let mut n = 0u64;
+                let mut warned = false;
                 loop {
                     tokio::time::sleep(Duration::from_secs(2)).await;
                     n += 1;
@@ -633,9 +687,22 @@ pub fn run() {
                         }
                         last = sig;
                     }
-                    if n % 2 == 0 && dk.st.lock().overlay_visible {
+                    if dk.st.lock().overlay_visible {
                         if let Some(w) = dk.overlay() {
-                            raise_topmost(&w);
+                            // Lệch khỏi màn hình đã chọn (đổi DPI, Windows dồn cửa sổ khi đổi chế độ chiếu…) → đưa về lại.
+                            if let Some(d) = dk.target_display() {
+                                if !fits(&w, &d) {
+                                    dk.fit(&w);
+                                    if !fits(&w, &d) && !warned {
+                                        warned = true;
+                                        let (p, sz) = (w.outer_position().ok(), w.outer_size().ok());
+                                        LOG.warn(format!("Cửa sổ phụ đề không khớp {}: đang ở {:?} {:?}", d.label, p, sz));
+                                    }
+                                }
+                            }
+                            if n % 2 == 0 {
+                                raise_topmost(&w);
+                            }
                         }
                     }
                 }

@@ -9,6 +9,7 @@ import { Panel, Segmented, SubTabs, Toggle, useSubTab } from '../controls.tsx';
 import { APP_VERSION, REPO_URL } from '../../lib/project.ts';
 import { PROVIDERS, type ProviderId } from '../../../../src/shared/providers.ts';
 import type { AdminController } from '../useAdminController.ts';
+import { DisplayPicker } from '../live/DisplayPicker.tsx';
 import { HOTKEY_ACTIONS, acceleratorFromEvent, normalizeAccelerator, prettyAccelerator, type HotkeyAction, type HotkeyMap } from '../../../../src/shared/hotkeys.ts';
 
 interface KeyRow {
@@ -521,16 +522,10 @@ function DesktopOverlayPanel({ c }: { c: AdminController }) {
       {d?.available ? (
         <>
           <Toggle label={L('Hiện phụ đề trên toàn màn hình (trên PowerPoint, mọi cửa sổ)', 'Show captions over the whole screen (over PowerPoint, every window)')} checked={!!d.overlayVisible} onChange={(v) => void set({ visible: v })} />
-          {d.displays.length > 1 && (
-            <label className="field">
-              <span className="field-label">{L('Màn hình', 'Display')}</span>
-              <select value={d.displayId ?? ''} onChange={(e) => void set({ displayId: Number(e.target.value) })}>
-                {d.displays.map((x) => (
-                  <option key={x.id} value={x.id}>{x.label}{x.primary ? ` (${L('chính', 'primary')})` : ''}</option>
-                ))}
-              </select>
-            </label>
-          )}
+          <div className="field">
+            <span className="field-label">{L('Hiện ở màn hình (nhớ cho lần sau)', 'Show on display (remembered)')}</span>
+            <DisplayPicker c={c} showLabels />
+          </div>
           <div className="row-tight">
             <button type="button" onClick={() => void set({ edit: !d.editing })}>
               <Icon name="layers" size={15} /> {d.editing ? L('Xong chỉnh (khóa lại)', 'Done (lock)') : L('Chỉnh nhanh ngay trên màn hình', 'Quick edit on screen')}

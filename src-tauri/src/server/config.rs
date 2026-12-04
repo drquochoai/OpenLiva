@@ -11,7 +11,6 @@ use crate::shared::providers::{ProviderId, PROVIDER_IDS};
 pub struct AppConfig {
     pub asr_model: String,
     pub text_model: String,
-    pub voice_model: String,
     pub soniox_ws_url: String,
     pub soniox_api_url: String,
     pub openai_api_url: String,
@@ -132,7 +131,6 @@ pub fn load_config(env: &HashMap<String, String>) -> Res<AppConfig> {
     let cfg = AppConfig {
         asr_model: s(env, "ASR_MODEL", "gemini-3.5-transcribe-live"),
         text_model: s(env, "TEXT_MODEL", "gemini-3.5-flash-lite"),
-        voice_model: s(env, "VOICE_MODEL", "gemini-3.5-live-translate-preview"),
         soniox_ws_url: s(env, "SONIOX_WS_URL", "wss://stt-rt.soniox.com/transcribe-websocket"),
         soniox_api_url: s(env, "SONIOX_API_URL", "https://api.soniox.com"),
         openai_api_url: s(env, "OPENAI_API_URL", "https://api.openai.com/v1"),

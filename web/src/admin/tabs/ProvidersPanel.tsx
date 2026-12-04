@@ -5,7 +5,7 @@
 // Đang chạy: operator bấm chuyển tay được (vd Google trễ bất thường).
 
 import { useEffect, useState } from 'react';
-import { CAPABILITIES, PROVIDERS, glossarySupport, pipelineOf, type ChainItem, type ProviderId, type ProviderSettings } from '../../../../src/shared/providers.ts';
+import { CAPABILITIES, GOOGLE_VOICE_MODELS, PROVIDERS, glossarySupport, pipelineOf, type ChainItem, type ProviderId, type ProviderSettings } from '../../../../src/shared/providers.ts';
 import { L, serverError, useUiLang } from '../../i18n.tsx';
 import { FieldLabel, Panel, Toggle } from '../controls.tsx';
 import { Icon } from '../icons.tsx';
@@ -77,6 +77,8 @@ export function ProvidersPanel({ c }: { c: AdminController }) {
     setBusy(null);
   };
 
+  const googleModel = draft.google?.voiceModel ?? GOOGLE_VOICE_MODELS[0]!.id;
+  const googleOptions = GOOGLE_VOICE_MODELS.some((m) => m.id === googleModel) ? GOOGLE_VOICE_MODELS : [...GOOGLE_VOICE_MODELS, { id: googleModel, label: googleModel, note: ['tự đặt', 'custom'] as [string, string] }];
   const usable = (p: ProviderId) => CAPABILITIES[p][pl] && (info.keys[p] ?? 0) > 0;
   const order = chain.filter((x) => x.enabled && usable(x.id)).map((x) => x.id);
 
@@ -113,6 +115,7 @@ export function ProvidersPanel({ c }: { c: AdminController }) {
                       {' · '}
                       <span className={g === 'none' ? 'danger-text' : g === 'full' ? 'ok-text' : ''}>{L(GLOSSARY_TEXT[g][0], GLOSSARY_TEXT[g][1])}</span>
                       {p === 'soniox' && <> · <code>{draft.soniox.model}</code></>}
+                      {p === 'google' && <> · <code>{googleModel}</code></>}
                     </>
                   )}
                 </div>
@@ -140,6 +143,26 @@ export function ProvidersPanel({ c }: { c: AdminController }) {
         checked={draft.autoFailover}
         onChange={(v) => void save({ ...draft, autoFailover: v })}
       />
+      {(voice || mode === 'CAPTION') && (
+        <div className="field">
+          <FieldLabel
+            help={L(
+              'Model Google dùng cho Giọng dịch và Chỉ chữ (dịch thẳng). Gemini 4 bắt đầu nói nhanh hơn (Google đo ~1,8 s so với ~3,2 s), cùng cách cấu hình nên đổi qua lại thoải mái. Đổi khi đang dịch: áp dụng từ lần bấm Bắt đầu kế tiếp.',
+              'Google model for Voice and Text only (direct translation). Gemini 4 starts speaking sooner (Google measured ~1.8 s vs ~3.2 s); same setup, so switch back and forth freely. Changing it mid-session takes effect at the next Start.',
+            )}
+          >
+            {L('Model Google Live Translate', 'Google Live Translate model')}
+          </FieldLabel>
+          <select value={googleModel} aria-label={L('Model Google Live Translate', 'Google Live Translate model')} disabled={!!busy} onChange={(e) => void save({ ...draft, google: { voiceModel: e.target.value } })}>
+            {googleOptions.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label} — {L(m.note[0], m.note[1])}
+              </option>
+            ))}
+          </select>
+          {c.running && active === 'google' && <span className="muted small">{L('Đang dịch: model mới áp dụng từ lần Bắt đầu kế tiếp.', 'Running: the new model applies from the next Start.')}</span>}
+        </div>
+      )}
       {!voice && (
         <div className="field">
           <FieldLabel

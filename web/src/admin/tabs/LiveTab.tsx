@@ -9,6 +9,7 @@ import { Icon, type IconName } from '../icons.tsx';
 import { readAlertPrefs, writeAlertPref, type Incident } from '../live/incidents.ts';
 import { stateLabel, type AdminController } from '../useAdminController.ts';
 import { SyncQuick } from './SyncPanel.tsx';
+import { DisplayPicker } from '../live/DisplayPicker.tsx';
 import { modeLabel } from '../modeLabels.ts';
 import { openStartDialog } from './QuickStartTab.tsx';
 
@@ -230,6 +231,7 @@ export function LiveConsole({ c, incidents, snooze }: { c: AdminController; inci
         <Tile icon="layers" title={L('Màn chiếu', 'Screen')} tone={desktop && st?.desktop?.overlayVisible === false && live ? 'warn' : 'ok'}>
           <div className="tile-big">{c.style.fontSizePx}px · {c.style.maxLines} {L('dòng', 'lines')}</div>
           <div className="muted small">{c.audience.overlay ? L('Đang hiện mã QR trên màn chiếu', 'QR shown on screen') : L('Không hiện mã QR', 'QR hidden')}</div>
+          {desktop && <DisplayPicker c={c} />}
           <div className="tile-actions">
             <button type="button" className="ghost" onClick={() => c.updateAudience({ overlay: !c.audience.overlay })}>
               <Icon name="qr" size={15} /> {c.audience.overlay ? L('Ẩn QR', 'Hide QR') : L('Hiện QR', 'Show QR')}
